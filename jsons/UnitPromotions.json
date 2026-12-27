@@ -1,0 +1,943 @@
+[
+ {
+  "name": "Indirect Fire",
+  "uniques": [
+   "Ranged attacks may be performed over obstacles"
+  ]
+ },
+ {
+  "name": "Amphibious",
+  "uniques": [
+   "Eliminates combat penalty for attacking over a river",
+   "Eliminates combat penalty for attacking across a coast"
+  ]
+ },
+ {
+  "name": "Evasion",
+  "uniques": [
+   "Damage taken from interception reduced by [50]%",
+   "[+200]% weight to this choice for AI decisions"
+  ]
+ },
+ {
+  "name": "Morale",
+  "uniques": [
+   "[+15]% Strength"
+  ]
+ },
+ {
+  "name": "Great Generals I",
+  "uniques": [
+   "[Great General] is earned [50]% faster"
+  ]
+ },
+ {
+  "name": "Great Generals II",
+  "uniques": [
+   "[Great General] is earned [100]% faster"
+  ]
+ },
+ {
+  "name": "Quick Study",
+  "uniques": [
+   "[+50]% XP gained from combat"
+  ]
+ },
+ {
+  "name": "Haka War Dance",
+  "uniques": [
+   "[-10]% Strength for enemy [Military] units in adjacent [All] tiles"
+  ]
+ },
+ {
+  "name": "Rejuvenation",
+  "uniques": [
+   "All healing effects doubled"
+  ]
+ },
+ {
+  "name": "Slinger Withdraw",
+  "uniques": [
+   "Withdraws before melee combat <with [80]% chance>"
+  ]
+ },
+ {
+  "name": "Ignore terrain cost",
+  "uniques": [
+   "Ignores terrain cost"
+  ]
+ },
+ {
+  "name": "Pictish Courage",
+  "uniques": [
+   "No movement cost to pillage",
+   "[+20]% Strength <when fighting in [Foreign Land] tiles>"
+  ]
+ },
+ {
+  "name": "Home Sweet Home",
+  "uniques": [
+   "[+30]% Strength decreasing with distance from the capital"
+  ]
+ },
+ {
+  "name": "Devout",
+  "uniques": [
+   "Can Spread Religion <[1] additional time(s)>"
+  ]
+ },
+ {
+  "name": "[Mohawk Warrior] ability",
+  "uniques": [
+   "[+33]% Strength <when fighting in [Forest] tiles>",
+   "[+33]% Strength <when fighting in [Jungle] tiles>"
+  ]
+ },
+ {
+  "name": "[Jaguar] ability",
+  "uniques": [
+   "[+33]% Strength <when fighting in [Forest] tiles>",
+   "[+33]% Strength <when fighting in [Jungle] tiles>",
+   "Heals [25] damage if it kills a unit"
+  ]
+ },
+ {
+  "name": "[Persian Immortal] ability",
+  "uniques": [
+   "[+10] HP when healing"
+  ]
+ },
+ {
+  "name": "[Conquistador] ability",
+  "uniques": [
+   "[+100]% Strength <when defending> <when [Embarked]>"
+  ]
+ },
+ {
+  "name": "[Janissary] ability",
+  "uniques": [
+   "Heals [50] damage if it kills a unit",
+   "[+25]% Strength <when attacking>"
+  ]
+ },
+ {
+  "name": "[Sipahi] ability",
+  "uniques": [
+   "No movement cost to pillage"
+  ]
+ },
+ {
+  "name": "[Cossack] ability",
+  "uniques": [
+   "[+50]% Strength <vs [Wounded] units>"
+  ]
+ },
+ {
+  "name": "[Hussar] ability",
+  "uniques": [
+   "[+50]% to Flank Attack bonuses"
+  ]
+ },
+ {
+  "name": "[Norwegian Ski Infantry] ability",
+  "uniques": [
+   "[+25]% Strength <when fighting in [Snow] tiles>",
+   "[+25]% Strength <when fighting in [Tundra] tiles>",
+   "[+25]% Strength <when fighting in [Hill] tiles>",
+   "Double movement in [Snow]",
+   "Double movement in [Tundra]",
+   "Double movement in [Hill]"
+  ]
+ },
+ {
+  "name": "[Hakkapeliitta] ability",
+  "uniques": [
+   "Transfer Movement to [Great General]",
+   "[+15]% Strength <when stacked with a [Great General] unit>"
+  ]
+ },
+ {
+  "name": "[Zero] ability",
+  "uniques": [
+   "[+33]% Strength <vs [Fighter] units>"
+  ]
+ },
+ {
+  "name": "[Chu-Ko-Nu] ability",
+  "uniques": [
+   "[1] additional attacks per turn",
+   "Can move after attacking"
+  ]
+ },
+ {
+  "name": "[Privateer] ability",
+  "uniques": [
+   "May capture killed [Water] units"
+  ]
+ },
+ {
+  "name": "Unable to pillage tiles",
+  "uniques": [
+   "Unable to pillage tiles"
+  ]
+ },
+ {
+  "name": "Urban Warfare I",
+  "row": 0,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <within [2] tiles of a [City center]>"
+  ]
+ },
+ {
+  "name": "Urban Warfare II",
+  "row": 0,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <within [2] tiles of a [City center]>"
+  ],
+  "prerequisites": [
+   "Urban Warfare I"
+  ]
+ },
+ {
+  "name": "Urban Warfare III",
+  "row": 0,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% Strength <within [2] tiles of a [City center]>",
+   "[+15]% Strength <vs cities> <when attacking>"
+  ],
+  "prerequisites": [
+   "Urban Warfare II"
+  ]
+ },
+ {
+  "name": "River Training I",
+  "row": 1,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [River] tiles>",
+   "[+10]% Strength <within [1] tiles of a [Coast]>"
+  ]
+ },
+ {
+  "name": "River Training II",
+  "row": 1,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [River] tiles>",
+   "[+10]% Strength <within [1] tiles of a [Coast]>"
+  ],
+  "prerequisites": [
+   "River Training I"
+  ]
+ },
+ {
+  "name": "River Training III",
+  "row": 1,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength <when fighting in [River] tiles>",
+   "[+20]% Strength <within [1] tiles of a [Coast]>",
+   "Eliminates combat penalty for attacking over a river",
+   "Eliminates combat penalty for attacking across a coast"
+  ],
+  "prerequisites": [
+   "River Training II"
+  ]
+ },
+ {
+  "name": "Fortification I",
+  "row": 2,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when defending>"
+  ]
+ },
+ {
+  "name": "Fortification II",
+  "row": 2,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when defending>"
+  ],
+  "prerequisites": [
+   "Fortification I"
+  ]
+ },
+ {
+  "name": "Fortification III",
+  "row": 2,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% Strength <when defending>",
+   "Unit will heal every turn, even if it performs an action"
+  ],
+  "prerequisites": [
+   "Fortification II"
+  ]
+ },
+ {
+  "name": "Flanking I",
+  "row": 3,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% to Flank Attack bonuses"
+  ]
+ },
+ {
+  "name": "Flanking II",
+  "row": 3,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% to Flank Attack bonuses"
+  ],
+  "prerequisites": [
+   "Flanking I"
+  ]
+ },
+ {
+  "name": "Flanking III",
+  "row": 3,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+50]% to Flank Attack bonuses",
+   "Can move after attacking"
+  ],
+  "prerequisites": [
+   "Flanking II"
+  ]
+ },
+ {
+  "name": "Open Field I",
+  "row": 4,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [Open terrain] tiles>"
+  ]
+ },
+ {
+  "name": "Open Field II",
+  "row": 4,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [Open terrain] tiles>"
+  ],
+  "prerequisites": [
+   "Open Field I"
+  ]
+ },
+ {
+  "name": "Open Field III",
+  "row": 4,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% Strength <when fighting in [Open terrain] tiles>",
+   "[+1] Sight"
+  ],
+  "prerequisites": [
+   "Open Field II"
+  ]
+ },
+ {
+  "name": "Rough Terrain I",
+  "row": 5,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [Rough terrain] tiles>"
+  ]
+ },
+ {
+  "name": "Rough Terrain II",
+  "row": 5,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when fighting in [Rough terrain] tiles>"
+  ],
+  "prerequisites": [
+   "Rough Terrain I"
+  ]
+ },
+ {
+  "name": "Rough Terrain III",
+  "row": 5,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Ranged Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+25]% Strength <when fighting in [Rough terrain] tiles>",
+   "Double movement in [Forest]",
+   "Double movement in [Marsh]"
+  ],
+  "prerequisites": [
+   "Rough Terrain II"
+  ]
+ },
+ {
+  "name": "Tank Hunter I",
+  "row": 6,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Armored] units>"
+  ]
+ },
+ {
+  "name": "Tank Hunter II",
+  "row": 6,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Armored] units>"
+  ],
+  "prerequisites": [
+   "Tank Hunter I"
+  ]
+ },
+ {
+  "name": "Tank Hunter III",
+  "row": 6,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored",
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+35]% Strength <vs [Armored] units>"
+  ],
+  "prerequisites": [
+   "Tank Hunter II"
+  ]
+ },
+ {
+  "name": "Breakthrough I",
+  "row": 7,
+  "column": 1,
+  "unitTypes": [
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when attacking>"
+  ]
+ },
+ {
+  "name": "Breakthrough II",
+  "row": 7,
+  "column": 2,
+  "unitTypes": [
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when attacking>"
+  ],
+  "prerequisites": [
+   "Breakthrough I"
+  ]
+ },
+ {
+  "name": "Breakthrough III",
+  "row": 7,
+  "column": 3,
+  "unitTypes": [
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <when attacking>",
+   "[+1] Movement",
+   "[1] additional attacks per turn"
+  ],
+  "prerequisites": [
+   "Breakthrough II"
+  ]
+ },
+ {
+  "name": "Field Medic I",
+  "row": 8,
+  "column": 1,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+5] HP when healing",
+   "All adjacent units heal [+5] HP when healing"
+  ]
+ },
+ {
+  "name": "Field Medic II",
+  "row": 8,
+  "column": 2,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+5] HP when healing",
+   "All adjacent units heal [+5] HP when healing"
+  ],
+  "prerequisites": [
+   "Field Medic I"
+  ]
+ },
+ {
+  "name": "Field Medic III",
+  "row": 8,
+  "column": 3,
+  "unitTypes": [
+   "Gunpowder",
+   "Armored"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10] HP when healing",
+   "All adjacent units heal [+10] HP when healing",
+   "Unit will heal every turn, even if it performs an action"
+  ],
+  "prerequisites": [
+   "Field Medic II"
+  ]
+ },
+ {
+  "name": "Gunnery I",
+  "row": 9,
+  "column": 1,
+  "unitTypes": [
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when attacking>"
+  ]
+ },
+ {
+  "name": "Gunnery II",
+  "row": 9,
+  "column": 2,
+  "unitTypes": [
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+10]% Strength <when attacking>"
+  ],
+  "prerequisites": [
+   "Gunnery I"
+  ]
+ },
+ {
+  "name": "Gunnery III",
+  "row": 9,
+  "column": 3,
+  "unitTypes": [
+   "Siege"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength <when attacking>",
+   "[+1] Range"
+  ],
+  "prerequisites": [
+   "Gunnery II"
+  ]
+ },
+ {
+  "name": "Interceptor I",
+  "row": 10,
+  "column": 1,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Damage when intercepting"
+  ]
+ },
+ {
+  "name": "Interceptor II",
+  "row": 10,
+  "column": 2,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Damage when intercepting"
+  ],
+  "prerequisites": [
+   "Interceptor I"
+  ]
+ },
+ {
+  "name": "Interceptor III",
+  "row": 10,
+  "column": 3,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+40]% Damage when intercepting",
+   "[1] extra interceptions may be made per turn"
+  ],
+  "prerequisites": [
+   "Interceptor II"
+  ]
+ },
+ {
+  "name": "Dogfighter I",
+  "row": 11,
+  "column": 1,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength when performing Air Sweep"
+  ]
+ },
+ {
+  "name": "Dogfighter II",
+  "row": 11,
+  "column": 2,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength when performing Air Sweep"
+  ],
+  "prerequisites": [
+   "Dogfighter I"
+  ]
+ },
+ {
+  "name": "Dogfighter III",
+  "row": 11,
+  "column": 3,
+  "unitTypes": [
+   "Fighter"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+40]% Strength when performing Air Sweep",
+   "[+2] Range"
+  ],
+  "prerequisites": [
+   "Dogfighter II"
+  ]
+ },
+ {
+  "name": "Ground Support I",
+  "row": 12,
+  "column": 1,
+  "unitTypes": [
+   "Fighter",
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Land] units>"
+  ]
+ },
+ {
+  "name": "Ground Support II",
+  "row": 12,
+  "column": 2,
+  "unitTypes": [
+   "Fighter",
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Land] units>"
+  ],
+  "prerequisites": [
+   "Ground Support I"
+  ]
+ },
+ {
+  "name": "Ground Support III",
+  "row": 12,
+  "column": 3,
+  "unitTypes": [
+   "Fighter",
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+30]% Strength <vs [Land] units>",
+   "Unit will heal every turn, even if it performs an action"
+  ],
+  "prerequisites": [
+   "Ground Support II"
+  ]
+ },
+ {
+  "name": "Strategic Bombing I",
+  "row": 13,
+  "column": 1,
+  "unitTypes": [
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength <vs cities>"
+  ]
+ },
+ {
+  "name": "Strategic Bombing II",
+  "row": 13,
+  "column": 2,
+  "unitTypes": [
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+20]% Strength <vs cities>"
+  ],
+  "prerequisites": [
+   "Strategic Bombing I"
+  ]
+ },
+ {
+  "name": "Strategic Bombing III",
+  "row": 13,
+  "column": 3,
+  "unitTypes": [
+   "Bomber"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+40]% Strength <vs cities>",
+   "Damage taken from interception reduced by [50]%"
+  ],
+  "prerequisites": [
+   "Strategic Bombing II"
+  ]
+ },
+ {
+  "name": "Fleet Action I",
+  "row": 14,
+  "column": 1,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Water] units>"
+  ]
+ },
+ {
+  "name": "Fleet Action II",
+  "row": 14,
+  "column": 2,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Water] units>"
+  ],
+  "prerequisites": [
+   "Fleet Action I"
+  ]
+ },
+ {
+  "name": "Fleet Action III",
+  "row": 14,
+  "column": 3,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+35]% Strength <vs [Water] units>",
+   "[+1] Sight"
+  ],
+  "prerequisites": [
+   "Fleet Action II"
+  ]
+ },
+ {
+  "name": "Shore Raiding I",
+  "row": 15,
+  "column": 1,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Land] units>"
+  ]
+ },
+ {
+  "name": "Shore Raiding II",
+  "row": 15,
+  "column": 2,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+15]% Strength <vs [Land] units>"
+  ],
+  "prerequisites": [
+   "Shore Raiding I"
+  ]
+ },
+ {
+  "name": "Shore Raiding III",
+  "row": 15,
+  "column": 3,
+  "unitTypes": [
+   "Melee Water",
+   "Ranged Water",
+   "Submarine"
+  ],
+  "uniques": [
+   "[+10]% Strength",
+   "[+30]% Strength <vs [Land] units>",
+   "[+1] Movement"
+  ],
+  "prerequisites": [
+   "Shore Raiding II"
+  ]
+ }
+]

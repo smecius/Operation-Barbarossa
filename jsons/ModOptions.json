@@ -1,0 +1,13 @@
+{
+ "isBaseRuleset": true,
+ "constants": {
+  "cityStrengthBase": 4.0,
+  "cityStrengthPerPop": 0.2,
+  "cityStrengthFromTechsMultiplier": 1.5,
+  "cityWorkRange": 1,
+  "cityExpandRange": 1,
+  "minimalCityDistance": 1,
+  "minimalCityDistanceOnDifferentContinents": 1,
+  "cityAirUnitCapacity": 2
+ }
+}

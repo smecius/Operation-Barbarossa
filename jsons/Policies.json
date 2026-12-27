@@ -1,0 +1,149 @@
+[
+ {
+  "name": "Mobile Warfare",
+  "era": "Ancient era",
+  "priorities": {
+   "Domination": 5
+  },
+  "uniques": [
+   "[+10]% Strength <for [Armored] units> <when attacking>",
+   "Only available <before adopting [Mass Assault]> <before adopting [Superior Firepower]>"
+  ],
+  "policies": [
+   {
+    "name": "Spearheads",
+    "row": 1,
+    "column": 2,
+    "uniques": [
+     "[+1] Movement <for [Armored] units>"
+    ]
+   },
+   {
+    "name": "Deep Penetration",
+    "row": 2,
+    "column": 2,
+    "uniques": [
+     "[+15]% Strength <for [Armored] units> <when attacking>"
+    ],
+    "requires": [
+     "Spearheads"
+    ]
+   },
+   {
+    "name": "Field Workshops",
+    "row": 3,
+    "column": 2,
+    "uniques": [
+     "[+10] HP when healing <for [Armored] units>"
+    ],
+    "requires": [
+     "Deep Penetration"
+    ]
+   },
+   {
+    "name": "Mobile Warfare Complete",
+    "uniques": [
+     "[+25]% Production when constructing [Armored] units [in all cities]"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mass Assault",
+  "era": "Ancient era",
+  "priorities": {
+   "Domination": 5
+  },
+  "uniques": [
+   "[+25]% Production when constructing [Gunpowder] units [in all cities]",
+   "Only available <before adopting [Mobile Warfare]> <before adopting [Superior Firepower]>"
+  ],
+  "policies": [
+   {
+    "name": "Human Wave",
+    "row": 1,
+    "column": 2,
+    "uniques": [
+     "[+10]% Strength <for [Gunpowder] units> <when attacking>"
+    ]
+   },
+   {
+    "name": "Deep Reserves",
+    "row": 2,
+    "column": 2,
+    "uniques": [
+     "[-25]% maintenance costs"
+    ],
+    "requires": [
+     "Human Wave"
+    ]
+   },
+   {
+    "name": "Dig In",
+    "row": 3,
+    "column": 2,
+    "uniques": [
+     "[+15]% Strength <for [Gunpowder] units> <when defending>"
+    ],
+    "requires": [
+     "Deep Reserves"
+    ]
+   },
+   {
+    "name": "Mass Assault Complete",
+    "uniques": [
+     "[+10] HP when healing <for [Gunpowder] units>"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Superior Firepower",
+  "era": "Ancient era",
+  "priorities": {
+   "Domination": 5
+  },
+  "uniques": [
+   "[+10]% Strength <for [Siege] units>",
+   "Only available <before adopting [Mobile Warfare]> <before adopting [Mass Assault]>"
+  ],
+  "policies": [
+   {
+    "name": "Massed Batteries",
+    "row": 1,
+    "column": 2,
+    "uniques": [
+     "[+15]% Strength <for [Siege] units>"
+    ]
+   },
+   {
+    "name": "Supply Columns",
+    "row": 2,
+    "column": 2,
+    "uniques": [
+     "[+25]% Production when constructing [Siege] units [in all cities]"
+    ],
+    "requires": [
+     "Massed Batteries"
+    ]
+   },
+   {
+    "name": "Air Support",
+    "row": 3,
+    "column": 2,
+    "uniques": [
+     "[+15]% Strength <for [Air] units>"
+    ],
+    "requires": [
+     "Supply Columns"
+    ]
+   },
+   {
+    "name": "Superior Firepower Complete",
+    "uniques": [
+     "[+15]% Strength <for [Siege] units>"
+    ]
+   }
+  ]
+ }
+]

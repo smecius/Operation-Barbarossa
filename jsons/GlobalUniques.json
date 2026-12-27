@@ -1,0 +1,26 @@
+{
+ "name": "Global Uniques",
+ "uniques": [
+  "Requires establishing embassies to conduct advanced diplomacy",
+  "[-75]% growth [in all cities] <when between [-10] and [-1] [Happiness]>",
+  "Nullifies Growth [in all cities] <when below [-10] [Happiness]>",
+  "[-50]% [Production] [in all cities] <when below [-10] [Happiness]>",
+  "[-33]% Strength <for [All] units> <when below [-10] [Happiness]>",
+  "Cannot build [Settler] units <when below [-10] [Happiness]>",
+  "Rebel units may spawn <when below [-20] [Happiness]>",
+  "[-1] Sight <for [Embarked] units>",
+  "[-100]% growth [in all cities]",
+  "[+1000 Happiness]",
+  "[-100]% Golden Age length",
+  "Each city founded increases Science cost of Technologies [100]% less than normal",
+  "Each city founded increases culture cost of policies [100]% less than normal",
+  "Earn [10]% of the damage done to [All] units as [Culture]",
+  "Earn [25]% of killed [All] unit's [Strength] as [Culture]",
+  "[+300]% Culture cost of adopting new Policies"
+ ],
+ "civilopediaText": [
+  {
+   "text": "Global uniques are ruleset-wide modifiers that apply to all civilizations."
+  }
+ ]
+}
