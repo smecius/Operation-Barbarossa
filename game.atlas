@@ -1,0 +1,440 @@
+
+game.png
+size: 2048, 512
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+TileSets/FantasyHex/Units/Medium Tank
+  rotate: false
+  xy: 818, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Medium Tank
+  rotate: false
+  xy: 1872, 106
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medium Tank
+  rotate: false
+  xy: 1305, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medium Tank-1
+  rotate: false
+  xy: 1386, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medium Tank-2
+  rotate: false
+  xy: 1467, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+UnitIcons/Medium Tank
+  rotate: false
+  xy: 2, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Panther Tank
+  rotate: false
+  xy: 854, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Panther Tank
+  rotate: false
+  xy: 1940, 106
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Panther Tank
+  rotate: false
+  xy: 1548, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Panther Tank-1
+  rotate: false
+  xy: 1629, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Panther Tank-2
+  rotate: false
+  xy: 1710, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Panther Tank-Germany
+  rotate: false
+  xy: 1791, 106
+  size: 77, 65
+  orig: 77, 65
+  offset: 0, 0
+  index: -1
+UnitIcons/Panther Tank
+  rotate: false
+  xy: 106, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Heavy Howitzer
+  rotate: false
+  xy: 890, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Heavy Howitzer
+  rotate: false
+  xy: 2, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Heavy Howitzer-Atomic era
+  rotate: false
+  xy: 70, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Howitzer
+  rotate: false
+  xy: 138, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Howitzer-1
+  rotate: false
+  xy: 206, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Howitzer-2
+  rotate: false
+  xy: 274, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+UnitIcons/Heavy Howitzer
+  rotate: false
+  xy: 210, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Assault Infantry
+  rotate: false
+  xy: 926, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Assault Infantry
+  rotate: false
+  xy: 342, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Assault Infantry
+  rotate: false
+  xy: 414, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Assault Infantry-1
+  rotate: false
+  xy: 513, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Assault Infantry-2
+  rotate: false
+  xy: 612, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+UnitIcons/Assault Infantry
+  rotate: false
+  xy: 314, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Advanced Fighter
+  rotate: false
+  xy: 418, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Heavy Bomber
+  rotate: false
+  xy: 522, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Heavy Anti-Tank Gun
+  rotate: false
+  xy: 962, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Heavy Anti-Tank Gun
+  rotate: false
+  xy: 410, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Anti-Tank Gun
+  rotate: false
+  xy: 478, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Anti-Tank Gun-1
+  rotate: false
+  xy: 546, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Heavy Anti-Tank Gun-2
+  rotate: false
+  xy: 614, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+UnitIcons/Heavy Anti-Tank Gun
+  rotate: false
+  xy: 626, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Medical Truck
+  rotate: false
+  xy: 998, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Medical Truck-Barbarians
+  rotate: false
+  xy: 1034, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Medical Truck-Barbarians-Modern era
+  rotate: false
+  xy: 1070, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/FantasyHex/Units/Medical Truck-Modern era
+  rotate: false
+  xy: 1106, 210
+  size: 32, 28
+  orig: 32, 28
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Medical Truck
+  rotate: false
+  xy: 682, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/HexaRealm/Units/Medical Truck-Modern era
+  rotate: false
+  xy: 750, 210
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck
+  rotate: false
+  xy: 711, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-1
+  rotate: false
+  xy: 810, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-2
+  rotate: false
+  xy: 909, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-Barbarians
+  rotate: false
+  xy: 314, 106
+  size: 96, 96
+  orig: 96, 96
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-Industrial era
+  rotate: false
+  xy: 1008, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-Industrial era-1
+  rotate: false
+  xy: 1107, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Medical Truck-Industrial era-2
+  rotate: false
+  xy: 1206, 106
+  size: 95, 81
+  orig: 95, 81
+  offset: 0, 0
+  index: -1
+UnitIcons/Medical Truck
+  rotate: false
+  xy: 730, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Barracks District
+  rotate: false
+  xy: 834, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Tank Works
+  rotate: false
+  xy: 938, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Aircraft Works
+  rotate: false
+  xy: 1042, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Arsenal
+  rotate: false
+  xy: 1146, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Shipyard
+  rotate: false
+  xy: 1250, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Airfield
+  rotate: false
+  xy: 1354, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Oil Field
+  rotate: false
+  xy: 1458, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Town District
+  rotate: false
+  xy: 1562, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Fortress District
+  rotate: false
+  xy: 1666, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Laboratory
+  rotate: false
+  xy: 1770, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Ammunition Works
+  rotate: false
+  xy: 1874, 2
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Rail Station
+  rotate: false
+  xy: 2, 106
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Bridge
+  rotate: false
+  xy: 106, 106
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ResourceIcons/Ammunition
+  rotate: false
+  xy: 210, 106
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
