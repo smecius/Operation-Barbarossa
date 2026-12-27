@@ -19,19 +19,26 @@ districts = [
     district("Arsenal", production=18, gold=5),
     district("Shipyard", production=20, gold=5),
     district("Airfield", gold=5, uniques=["Can carry [8] extra [Air] units"]),
-    district("Oil Field", gold=8, uniques=["Provides [4] [Oil]"]),
+    district("Oil Field", gold=8, uniques=["Provides [1] [Oil]"]),
     district("Town District", production=6, gold=28),
-    district("Fortress District", gold=5, cityStrength=14, cityHealth=150),
+    district("Fortress District", gold=5, cityStrength=30, cityHealth=150),
     district("Laboratory", science=20, gold=1),
     district("Ammunition Works", gold=3, uniques=["Provides [3] [Ammunition]"]),
     district("Rail Station", gold=6, uniques=["[-100]% [" + s + "] [in this city]" for s in ("Food", "Production", "Science", "Culture", "Faith")]),
     district("Small Town", gold=2, uniques=["[-100]% [" + s + "] [in this city]" for s in ("Food", "Production", "Science", "Culture", "Faith")]),
     district("Bridge", cityHealth=50, uniques=["[-100]% [" + s + "] [in this city]" for s in ("Food", "Production", "Gold", "Science", "Culture", "Faith")]),
 ]
+# research institutes exist only on the small map, next to its few laboratories
+districts.append(district("Research Institute", science=20))
+for d in districts:
+    if d['name'] in ("Barracks District", "Tank Works", "Aircraft Works", "Arsenal", "Shipyard"): d['uniques'].append("War Industry")
 for b in data['Buildings.json']:
     if b['name'] == 'Palace': continue
     if 'Unbuildable' not in b.get('uniques', []): add(b, "Unbuildable")
 data['Buildings.json'] += districts
+# the one structure the player can build: more production where units are made
+data['Buildings.json'].append({"name": "War Factory", "cost": 200, "maintenance": 0, "production": 3,
+    "uniques": ["[+50]% [Production] [in this city]", "Can only be built <in cities with a [War Industry]>", KEEP]})
 
 # ---- units: every kind of unit can only come from its own kind of district
 FROM = {"Infantry": "Barracks District", "Great War Infantry": "Barracks District", "Machine Gun": "Barracks District",
@@ -53,6 +60,15 @@ AMMO = ["Cannot attack <when below [1] [Ammunition]>", "Instantly consumes [1] [
 
 units = {u['name']: u for u in data['Units.json']}
 add(units['Artillery'], *AMMO)
+
+# ---- oil is stockpiled: fields add to the stock, machines take from it when built
+for r in data['TileResources.json']:
+    if r['name'] == 'Oil': r['uniques'] = r.get('uniques', []) + ["Stockpiled"]
+for u in data['Units.json']:
+    if u.get('requiredResource') == 'Oil':
+        del u['requiredResource']; add(u, "Costs [%d] [Oil]" % (8 if u['name'] == 'Battleship' else 4))
+for n in data['Nations.json']:
+    if n['name'] == 'Germany': add(n, "[+20]% [Production] [in all cities]")
 
 # ---- research: the old tree is already known; a short new one improves the armies
 removed = set()
@@ -219,7 +235,7 @@ add(g, "[-100]% growth [in all cities]", "[+1000 Happiness]", "[-100]% Golden Ag
 
 m = data['ModOptions.json']
 m['isBaseRuleset'] = True
-m['constants'] = dict(m.get('constants', {}), cityStrengthBase=4.0, cityStrengthPerPop=0.2,
+m['constants'] = dict(m.get('constants', {}), cityStrengthBase=38.0, cityStrengthPerPop=0.2,
     cityStrengthFromTechsMultiplier=1.5, cityWorkRange=1, cityExpandRange=1,
     minimalCityDistance=1, minimalCityDistanceOnDifferentContinents=1, cityAirUnitCapacity=2)
 

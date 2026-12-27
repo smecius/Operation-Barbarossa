@@ -133,6 +133,8 @@ public class Make {
   static boolean water(Tile t){return bt(t).equals("Coast")||bt(t).equals("Ocean")||bt(t).equals("Lakes");}
 
   static String side(double x,double y){
+    if(x>=20&&x<22.2&&y>55.2&&y<56.1) return G;          // Memel
+    if(x>27.5&&x<30&&y>60.2&&y<61.2) return R;           // Vyborg
     if(y>60.0&&x>=21&&x<30) return G;                    // Finland
     if(y>59.5&&x>=21&&x<28.5&&y>60) return G;
     if(y>60.6&&x>=30) return R;
@@ -238,8 +240,8 @@ public class Make {
   // the small map: fewer districts, towns and rail stations
   static final Object[][] HUBS_SMALL={
     {"Berlin",G,13.4,52.5,"MTTAL"},{"Moscow",R,37.6,55.75,"MTTARBL"},
-    {"Hamburg",G,11.8,53.6,"SM"},{"Breslau",G,17.0,51.0,"MB"},{"Leipzig",G,12.4,51.3,"ATL"},{"Konigsberg",G,20.6,54.6,"XB"},
-    {"Danzig",G,18.5,54.2,"S"},{"Warsaw",G,21.0,52.2,"MBF"},{"Krakow",G,19.9,50.0,"BR"},{"Prague",G,14.4,50.1,"TLK"},{"Vienna",G,16.4,48.2,"MAF"},
+    {"Hamburg",G,11.0,53.8,"S"},{"Breslau",G,17.0,51.0,"MB"},{"Leipzig",G,12.4,51.3,"ATL"},{"Konigsberg",G,20.6,54.6,"XB"},
+    {"Danzig",G,18.5,54.2,"S"},{"Warsaw",G,21.0,52.2,"MBFL"},{"Krakow",G,19.9,50.0,"BR"},{"Prague",G,14.4,50.1,"TLK"},{"Vienna",G,16.4,48.2,"MAFL"},
     {"Budapest",G,19.3,47.3,"MB"},{"Bucharest",G,26.1,44.7,"MBF"},{"Ploiesti",G,25.6,45.3,"OOO"},{"Silesia",G,18.2,50.3,"RK"},{"Leuna",G,11.7,50.6,"OOK"},
     {"Helsinki",G,24.9,60.6,"B"},{"Lublin",G,22.2,51.2,"F"},{"Iasi",G,27.0,47.0,"BF"},
     {"Leningrad",R,30.6,59.5,"MTBSFL"},{"Kiev",R,30.9,50.4,"MBRF"},{"Kharkov",R,36.3,50.0,"TAFL"},{"Gorky",R,43.6,56.0,"TLK"},
@@ -254,7 +256,7 @@ public class Make {
     {"Narva",28.2,59.4},{"Vyborg",28.7,60.7},{"Liepaja",21.0,56.5},{"Vitebsk",30.2,55.2},{"Rzhev",34.3,56.3},{"Vladimir",40.4,56.1},
     {"Kaluga",36.3,54.5},{"Mozyr",29.3,52.0},{"Kovel",24.7,51.2},{"Uman",30.2,48.7},{"Poltava",34.6,49.6},{"Mariupol",37.5,47.1},
     {"Millerovo",40.4,48.9},{"Penza",45.0,53.2},{"Stavropol",42.0,45.0},{"Tikhvin",33.5,59.6},{"Koslin",16.2,54.2},{"Nuremberg",11.4,49.5},
-    {"Debrecen",21.5,47.6},{"Belgrade",20.6,44.3}};
+    {"Debrecen",21.5,47.6},{"Belgrade",20.6,44.3},{"Memel",21.1,55.7}};
 
   static String typeName(char c){switch(c){case 'V':return "Small Town";case 'B':return "Barracks District";case 'T':return "Tank Works";case 'A':return "Aircraft Works";case 'R':return "Arsenal";
     case 'S':return "Shipyard";case 'F':return "Airfield";case 'O':return "Oil Field";case 'M':return "Town District";case 'X':return "Fortress District";case 'L':return "Laboratory";case 'K':return "Ammunition Works";case 'J':return "Rail Station";default:return "Bridge";}}
@@ -323,18 +325,22 @@ public class Make {
       terrain(best,"Plains"); taken.add(best); plan.add(new Object[]{best,b[0]+" Bridge",side(geo.get(best)[0],geo.get(best)[1]),'G'});}
 
     // districts of each hub, two tiles apart so their borders touch
-    for(Object[] h:hubs){ String d=(String)h[4]; double lon=(double)h[2],lat=(double)h[3];
+    for(Object[] h:hubs){ String d=(String)h[4]; double lon=(double)h[2],lat=(double)h[3]; List<Tile> own=new ArrayList<>();
       for(int i=0;i<d.length();i++){ char c=d.charAt(i); Tile best=null;double bd=1e9;
-        for(Tile t:geo.keySet()){ if(!land(t)) continue; double dist=Math.hypot((geo.get(t)[0]-lon)*.6,geo.get(t)[1]-lat); if(dist>=bd)continue;
+        // the first district keeps its distance from other places; the rest must touch the block
+        for(Tile t:geo.keySet()){ if(!land(t)||taken.contains(t)) continue; double dist=Math.hypot((geo.get(t)[0]-lon)*.6,geo.get(t)[1]-lat);
           if(!h[1].equals(side(geo.get(t)[0],geo.get(t)[1]))) continue;
-          boolean close=false; for(Tile o:taken) if(o.aerialDistanceTo(t)<2) close=true; if(close)continue;
-          if(c=='S'){boolean sea=false; for(Tile o:nb(t)) if(water(o))sea=true; if(!sea) dist+=.8; if(dist>=bd)continue;}
-          bd=dist;best=t;}
-        if(best==null||(SMALL&&bd>2.5&&i>0)){System.out.println("no room for a district of "+h[0]+": "+c);continue;}
+          int touching=0; for(Tile o:own) if(o.aerialDistanceTo(t)==1) touching++;
+          if(i>0&&touching==0) continue;
+          boolean close=false; for(Tile o:taken) if(!own.contains(o)&&o.aerialDistanceTo(t)<2) close=true; if(close)continue;
+          if(c=='S'){boolean sea=false; for(Tile o:nb(t)) if(water(o))sea=true; if(!sea) dist+=.8;}
+          dist-=.35*touching;                              // prefer filling gaps over long arms
+          if(dist<bd){bd=dist;best=t;}}
+        if(best==null){System.out.println("no room for a district of "+h[0]+": "+c);continue;}
         best.removeTerrainFeatures(); if(!bt(best).equals("Plains")) terrain(best,"Plains"); best.setTerrainTransients(); taken.add(best);
         String name= i==0&&(h[0].equals("Berlin")||h[0].equals("Moscow"))?(String)h[0]:h[0]+" "+shortName(c);
         String base=name; int k=2; while(true){boolean dup=false; for(Object[] p:plan) if(p[1].equals(name))dup=true; if(!dup)break; name=base+" "+(k++);}
-        plan.add(new Object[]{best,name,h[1],c});
+        plan.add(new Object[]{best,name,h[1],c}); own.add(best);
       }}
 
     for(Object[] w:towns){ double lon=(double)w[1],lat=(double)w[2]; String own=side(lon,lat); if(own==null){System.out.println("town outside the war: "+w[0]);continue;} Tile best=null;double bd=SMALL?1.6:.9;
@@ -386,6 +392,7 @@ public class Make {
       Civilization c=G.equals(p[2])?de:su; City city=c.addCity(((Tile)p[0]).getPosition(),null); city.setName((String)p[1]);
       city.getPopulation().setPopulation(1); cities.put((String)p[1],city); kind.put(city,(char)p[3]);
       city.getCityConstructions().addBuilding(typeName((char)p[3]));
+      if(SMALL&&(char)p[3]=='L') city.getCityConstructions().addBuilding("Research Institute");
     }
     // front line: land near a city belongs to the side that held it in June 1941
     for(Tile t:geo.keySet()){
@@ -449,8 +456,11 @@ public class Make {
     }
     promote(de,su);
     de.addGold(3000); su.addGold(5000);
+    var oil=rules.getTileResources().get("Oil"); de.gainStockpiledResource(oil,30); su.gainStockpiledResource(oil,60);
     var ammo=rules.getTileResources().get("Ammunition"); de.gainStockpiledResource(ammo,40); su.gainStockpiledResource(ammo,40);
-    for(City c:cities.values()) c.getCityConstructions().chooseNextConstruction();
+    for(City c:cities.values()){ c.getCityConstructions().chooseNextConstruction();
+      // places that make no units start on "Gold", so the game never asks what they should build
+      if("BTARS".indexOf(kind.get(c))<0){ var q=c.getCityConstructions(); q.getConstructionQueue().clear(); q.getConstructionQueue().add("Gold"); q.setCurrentConstructionIsUserSet(true); } }
     for(Tile t:geo.keySet()){t.setExplored(de,true,null);t.setExplored(su,true,null);}
     for(Civilization c:new Civilization[]{de,su}){c.getPopupAlerts().clear(); c.getNotifications().clear();}
     System.out.println("cities="+cities.size());

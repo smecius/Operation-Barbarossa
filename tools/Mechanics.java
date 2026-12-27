@@ -27,6 +27,15 @@ public class Mechanics {
     for(Civilization c:new Civilization[]{de,su}){ c.updateStatsForNextTurn(); var st=c.getStats().getStatsForNextTurn();
       System.out.println(c.getCivID()+" happiness="+c.getHappiness()+" supplyDeficit="+c.getStats().getUnitSupplyDeficit()+" science="+st.getScience()+" culture="+st.getCulture()+" gold="+st.getGold()+" ammo="+c.getResourceAmount("Ammunition")+" policyCost="+c.getPolicies().getCultureNeededForNextPolicy()+" techCost(Sloped)="+c.getTech().costOfTech("Sloped Armour")); }
     System.out.println("station "+buildable(gi,city(de,"Station"))+"  tankworks "+buildable(gi,city(de,"Tank Works")));
+    // strength of districts, defaults, oil, war factory
+    int low=999,high=0,fort=999; int gold=0,others=0; for(Civilization c:new Civilization[]{de,su}) for(City x:c.getCities()){ int v=new CityCombatant(x).getDefendingStrength(null); low=Math.min(low,v);high=Math.max(high,v);
+      if(x.getCityConstructions().isBuilt("Fortress District")) fort=Math.min(fort,v);
+      var q=x.getCityConstructions(); if(!(q.isBuilt("Barracks District")||q.isBuilt("Tank Works")||q.isBuilt("Aircraft Works")||q.isBuilt("Arsenal")||q.isBuilt("Shipyard"))){others++; if(x.getCityConstructions().currentConstructionName().equals("Gold"))gold++;} }
+    System.out.println("strength weakest="+low+" weakest fortress="+fort+" strongest="+high+"; non-producing on Gold="+gold+"/"+others);
+    System.out.println("oil stock de="+de.getResourceAmount("Oil")+" su="+su.getResourceAmount("Oil"));
+    var wf=gi.getRuleset().getBuildings().get("War Factory");
+    System.out.println("War Factory in tank works="+wf.isBuildable(city(de,"Tank Works").getCityConstructions())+" in airfield="+wf.isBuildable(city(de,"Airfield").getCityConstructions()));
+    var pzu=gi.getRuleset().getUnits().get("Panzer"); System.out.println("panzer costs "+pzu.getStockpiledResourceRequirements(city(de,"Tank Works").getState()));
     var pol=gi.getRuleset().getPolicies(); de.getPolicies().addCulture(5000);
     System.out.println("before: mass="+de.getPolicies().isAdoptable(pol.get("Mass Assault"),true)+" fire="+de.getPolicies().isAdoptable(pol.get("Superior Firepower"),true));
     de.getPolicies().adopt(pol.get("Mobile Warfare"),false);

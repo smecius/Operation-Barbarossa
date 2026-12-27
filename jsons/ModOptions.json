@@ -1,7 +1,7 @@
 {
  "isBaseRuleset": true,
  "constants": {
-  "cityStrengthBase": 4.0,
+  "cityStrengthBase": 38.0,
   "cityStrengthPerPop": 0.2,
   "cityStrengthFromTechsMultiplier": 1.5,
   "cityWorkRange": 1,

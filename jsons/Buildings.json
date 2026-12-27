@@ -1710,7 +1710,8 @@
   "maintenance": 0,
   "uniques": [
    "Unbuildable",
-   "Never destroyed when the city is captured"
+   "Never destroyed when the city is captured",
+   "War Industry"
   ],
   "production": 14,
   "gold": 5
@@ -1721,7 +1722,8 @@
   "maintenance": 0,
   "uniques": [
    "Unbuildable",
-   "Never destroyed when the city is captured"
+   "Never destroyed when the city is captured",
+   "War Industry"
   ],
   "production": 24,
   "gold": 5
@@ -1732,7 +1734,8 @@
   "maintenance": 0,
   "uniques": [
    "Unbuildable",
-   "Never destroyed when the city is captured"
+   "Never destroyed when the city is captured",
+   "War Industry"
   ],
   "production": 24,
   "gold": 5
@@ -1743,7 +1746,8 @@
   "maintenance": 0,
   "uniques": [
    "Unbuildable",
-   "Never destroyed when the city is captured"
+   "Never destroyed when the city is captured",
+   "War Industry"
   ],
   "production": 18,
   "gold": 5
@@ -1754,7 +1758,8 @@
   "maintenance": 0,
   "uniques": [
    "Unbuildable",
-   "Never destroyed when the city is captured"
+   "Never destroyed when the city is captured",
+   "War Industry"
   ],
   "production": 20,
   "gold": 5
@@ -1777,7 +1782,7 @@
   "uniques": [
    "Unbuildable",
    "Never destroyed when the city is captured",
-   "Provides [4] [Oil]"
+   "Provides [1] [Oil]"
   ],
   "gold": 8
  },
@@ -1801,7 +1806,7 @@
    "Never destroyed when the city is captured"
   ],
   "gold": 5,
-  "cityStrength": 14,
+  "cityStrength": 30,
   "cityHealth": 150
  },
  {
@@ -1871,5 +1876,26 @@
    "[-100]% [Faith] [in this city]"
   ],
   "cityHealth": 50
+ },
+ {
+  "name": "Research Institute",
+  "cost": 1,
+  "maintenance": 0,
+  "uniques": [
+   "Unbuildable",
+   "Never destroyed when the city is captured"
+  ],
+  "science": 20
+ },
+ {
+  "name": "War Factory",
+  "cost": 200,
+  "maintenance": 0,
+  "production": 3,
+  "uniques": [
+   "[+50]% [Production] [in this city]",
+   "Can only be built <in cities with a [War Industry]>",
+   "Never destroyed when the city is captured"
+  ]
  }
 ]

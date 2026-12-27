@@ -18,7 +18,7 @@ UNITS = {'Medium Tank': 'Tank', 'Panther Tank': 'Panzer', 'Heavy Howitzer': 'Art
          'Advanced Fighter': 'Fighter', 'Heavy Bomber': 'Bomber', 'Heavy Anti-Tank Gun': 'Anti-Tank Gun', 'Medical Truck': 'Worker', 'Field Marshal': 'Great General'}
 BUILDINGS = {'Barracks District': 'Barracks', 'Tank Works': 'Factory', 'Aircraft Works': 'Workshop', 'Arsenal': 'Arsenal', 'Shipyard': 'Seaport',
              'Airfield': 'Military Base', 'Oil Field': 'Forge', 'Town District': 'Market', 'Fortress District': 'Castle', 'Laboratory': 'Research Lab',
-             'Ammunition Works': 'Armory', 'Rail Station': 'Stock Exchange', 'Bridge': 'Harbor', 'Small Town': 'Monument'}
+             'Ammunition Works': 'Armory', 'Rail Station': 'Stock Exchange', 'Bridge': 'Harbor', 'Small Town': 'Monument', 'War Factory': 'Factory', 'Research Institute': 'Public School'}
 want = []
 for new, old in UNITS.items():
     for name in list(regions):

@@ -27,7 +27,7 @@ Big cities are clusters of small cities. Each does one job. They do not grow and
 | Airfield | holds extra aircraft |
 | Oil Field | provides oil |
 | Town | gold; builds workers and medical trucks |
-| Laboratory | science |
+| Laboratory | science (on the small map each also has a Research Institute) |
 | Ammunition Works | 3 ammunition per turn |
 | Rail Station | a little gold, at a rail junction |
 | Fortress | hard to take |
@@ -60,6 +60,11 @@ Land units cannot embark, so hold the bridges.
 | Bombers | Ground Support, Strategic Bombing |
 | Ships | Fleet Action, Shore Raiding |
 
+- **City strength:** every district is at least 40, fortresses at least 70.
+- **War Factory:** a building you can add to any district that makes units: +50% production.
+- **Oil** is stockpiled. Fields add 1 per turn each; tanks and planes cost 4 when built, battleships 8.
+- **Germany** gets +20% production.
+- Districts that make no units start with "Gold" selected, so the game does not ask what to build there.
 - Happiness and unit supply never limit you.
 
 ## Install

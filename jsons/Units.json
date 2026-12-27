@@ -1524,14 +1524,14 @@
   "interceptRange": 5,
   "cost": 325,
   "requiredTech": "Flight",
-  "requiredResource": "Oil",
   "upgradesTo": "Fighter",
   "obsoleteTech": "Radar",
   "uniques": [
    "[50]% chance to intercept air attacks",
    "[+150]% Strength <vs [Bomber] units>",
    "[+150]% Strength <vs [Helicopter] units>",
-   "Unbuildable"
+   "Unbuildable",
+   "Costs [4] [Oil]"
   ],
   "attackSound": "machinegun"
  },
@@ -1544,12 +1544,12 @@
   "range": 6,
   "cost": 325,
   "requiredTech": "Flight",
-  "requiredResource": "Oil",
   "upgradesTo": "Bomber",
   "obsoleteTech": "Radar",
   "attackSound": "bombing",
   "uniques": [
-   "Unbuildable"
+   "Unbuildable",
+   "Costs [4] [Oil]"
   ]
  },
  {
@@ -1587,10 +1587,10 @@
   "rangedStrength": 55,
   "range": 3,
   "cost": 375,
-  "requiredResource": "Oil",
   "requiredTech": "Electronics",
   "uniques": [
    "Never appears as a Barbarian unit",
+   "Costs [8] [Oil]",
    "Can only be built <in cities with a [Shipyard]>"
   ],
   "promotions": [
@@ -1636,14 +1636,14 @@
   "strength": 60,
   "cost": 350,
   "requiredTech": "Combustion",
-  "requiredResource": "Oil",
   "upgradesTo": "Tank",
   "obsoleteTech": "Combined Arms",
   "uniques": [
    "Can move after attacking",
    "No defensive terrain bonus",
    "Never appears as a Barbarian unit",
-   "Unbuildable"
+   "Unbuildable",
+   "Costs [4] [Oil]"
   ],
   "attackSound": "tankshot"
  },
@@ -1691,11 +1691,11 @@
   "interceptRange": 8,
   "cost": 375,
   "requiredTech": "Radar",
-  "requiredResource": "Oil",
   "uniques": [
    "[100]% chance to intercept air attacks",
    "[+150]% Strength <vs [Bomber] units>",
    "[+150]% Strength <vs [Helicopter] units>",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Aircraft Works]>"
   ],
   "attackSound": "machinegun",
@@ -1735,9 +1735,9 @@
   "range": 10,
   "cost": 375,
   "requiredTech": "Radar",
-  "requiredResource": "Oil",
   "attackSound": "bombing",
   "uniques": [
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Aircraft Works]>"
   ],
   "upgradesTo": "Heavy Bomber",
@@ -1754,14 +1754,14 @@
   "range": 10,
   "cost": 375,
   "requiredTech": "Radar",
-  "requiredResource": "Oil",
   "promotions": [
    "Evasion"
   ],
   "upgradesTo": "Stealth Bomber",
   "attackSound": "bombing",
   "uniques": [
-   "Unbuildable"
+   "Unbuildable",
+   "Costs [4] [Oil]"
   ]
  },
  {
@@ -1785,11 +1785,11 @@
   "strength": 70,
   "cost": 375,
   "requiredTech": "Combined Arms",
-  "requiredResource": "Oil",
   "uniques": [
    "Can move after attacking",
    "No defensive terrain bonus",
    "Never appears as a Barbarian unit",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Tank Works]>"
   ],
   "attackSound": "tankshot",
@@ -1805,10 +1805,10 @@
   "strength": 80,
   "cost": 375,
   "requiredTech": "Combined Arms",
-  "requiredResource": "Oil",
   "uniques": [
    "Can move after attacking",
    "No defensive terrain bonus",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Tank Works]>"
   ],
   "attackSound": "tankshot",
@@ -2292,11 +2292,11 @@
   "strength": 85,
   "cost": 450,
   "requiredTech": "Sloped Armour",
-  "requiredResource": "Oil",
   "uniques": [
    "Can move after attacking",
    "No defensive terrain bonus",
    "Never appears as a Barbarian unit",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Tank Works]>"
   ],
   "attackSound": "tankshot"
@@ -2308,10 +2308,10 @@
   "strength": 95,
   "cost": 450,
   "requiredTech": "Sloped Armour",
-  "requiredResource": "Oil",
   "uniques": [
    "Can move after attacking",
    "No defensive terrain bonus",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Tank Works]>"
   ],
   "attackSound": "tankshot",
@@ -2365,11 +2365,11 @@
   "interceptRange": 8,
   "cost": 450,
   "requiredTech": "Aero Engines",
-  "requiredResource": "Oil",
   "uniques": [
    "[100]% chance to intercept air attacks",
    "[+150]% Strength <vs [Bomber] units>",
    "[+150]% Strength <vs [Helicopter] units>",
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Aircraft Works]>"
   ],
   "attackSound": "machinegun"
@@ -2383,9 +2383,9 @@
   "range": 10,
   "cost": 450,
   "requiredTech": "Aero Engines",
-  "requiredResource": "Oil",
   "attackSound": "bombing",
   "uniques": [
+   "Costs [4] [Oil]",
    "Can only be built <in cities with a [Aircraft Works]>"
   ]
  },
