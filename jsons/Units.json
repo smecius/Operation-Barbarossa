@@ -1459,6 +1459,7 @@
    "Never appears as a Barbarian unit",
    "Cannot attack <when below [1] [Ammunition]>",
    "Instantly consumes [1] [Ammunition] <upon entering combat>",
+   "[+35]% Strength <vs [Fortified] units> <when attacking>",
    "Can only be built <in cities with a [Arsenal]>"
   ],
   "promotions": [
@@ -1601,7 +1602,7 @@
  {
   "name": "Machine Gun",
   "unitType": "Ranged Gunpowder",
-  "range": 1,
+  "range": 2,
   "movement": 2,
   "strength": 60,
   "rangedStrength": 60,
@@ -1609,6 +1610,7 @@
   "requiredTech": "Ballistics",
   "attackSound": "machinegun",
   "uniques": [
+   "Must set up to ranged attack",
    "Can only be built <in cities with a [Barracks District]>"
   ]
  },
@@ -1960,14 +1962,17 @@
  {
   "name": "Mechanized Infantry",
   "unitType": "Gunpowder",
-  "movement": 3,
-  "strength": 90,
-  "cost": 375,
+  "movement": 5,
+  "strength": 80,
+  "cost": 500,
   "uniques": [
    "Never appears as a Barbarian unit",
-   "Unbuildable"
+   "Infantry Support",
+   "Costs [3] [Oil]",
+   "Can only be built <in cities with a [Barracks District]>"
   ],
-  "attackSound": "tankshot"
+  "attackSound": "tankshot",
+  "requiredTech": "Half-Tracks"
  },
  {
   "name": "Missile Cruiser",
@@ -2177,6 +2182,7 @@
   "name": "Great Admiral",
   "unitType": "Civilian Water",
   "uniques": [
+   "[Every [{Friendly} {Military} {Water}] unit within [1] tiles] heals [100] HP <by consuming this unit>",
    "May Paradrop to [{your} {Coastal} {City center}] tiles up to [25] tiles away <in [City center] tiles>",
    "[+15]% Strength bonus for [{Military} {Water}] units within [2] tiles",
    "Can be earned through combat <for [Water] units>",
@@ -2286,6 +2292,21 @@
   ]
  },
  {
+  "name": "Motorized Infantry",
+  "unitType": "Gunpowder",
+  "movement": 4,
+  "strength": 65,
+  "cost": 400,
+  "attackSound": "shot",
+  "uniques": [
+   "Infantry Support",
+   "Costs [2] [Oil]",
+   "Can only be built <in cities with a [Barracks District]>"
+  ],
+  "upgradesTo": "Mechanized Infantry",
+  "obsoleteTech": "Half-Tracks"
+ },
+ {
   "name": "Medium Tank",
   "unitType": "Armored",
   "movement": 6,
@@ -2335,6 +2356,7 @@
    "Never appears as a Barbarian unit",
    "Cannot attack <when below [1] [Ammunition]>",
    "Instantly consumes [1] [Ammunition] <upon entering combat>",
+   "[+35]% Strength <vs [Fortified] units> <when attacking>",
    "[+1] Range",
    "Can only be built <in cities with a [Arsenal]>"
   ],

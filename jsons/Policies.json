@@ -7,44 +7,146 @@
   },
   "uniques": [
    "[+10]% Strength <for [Armored] units> <when attacking>",
-   "Only available <before adopting [Mass Assault]> <before adopting [Superior Firepower]>"
+   "Only available <before adopting [Mass Assault]> <before adopting [Superior Firepower]> <before adopting [Grand Battleplan]>"
   ],
   "policies": [
    {
     "name": "Spearheads",
     "row": 1,
-    "column": 2,
+    "column": 3,
     "uniques": [
      "[+1] Movement <for [Armored] units>"
     ]
    },
    {
-    "name": "Deep Penetration",
+    "name": "Field Workshops",
     "row": 2,
-    "column": 2,
+    "column": 3,
     "uniques": [
-     "[+15]% Strength <for [Armored] units> <when attacking>"
+     "[+10] HP when healing <for [Armored] units>"
     ],
     "requires": [
      "Spearheads"
     ]
    },
    {
-    "name": "Field Workshops",
+    "name": "Motor Pool",
     "row": 3,
+    "column": 3,
+    "uniques": [
+     "[+25]% Production when constructing [Infantry Support] units [in all cities]"
+    ],
+    "requires": [
+     "Field Workshops"
+    ]
+   },
+   {
+    "name": "Combined Columns",
+    "row": 4,
+    "column": 3,
+    "uniques": [
+     "[+10]% Strength <for [Infantry Support] units> <when attacking>"
+    ],
+    "requires": [
+     "Motor Pool"
+    ]
+   },
+   {
+    "name": "Deep Penetration",
+    "row": 5,
     "column": 2,
     "uniques": [
-     "[+10] HP when healing <for [Armored] units>"
+     "[+15]% Strength <for [Armored] units> <when attacking>",
+     "Only available <before adopting [Panzergrenadiers]>"
+    ],
+    "requires": [
+     "Combined Columns"
+    ]
+   },
+   {
+    "name": "Lightning Advance",
+    "row": 6,
+    "column": 2,
+    "uniques": [
+     "[+1] Movement <for [Armored] units>"
     ],
     "requires": [
      "Deep Penetration"
     ]
    },
    {
-    "name": "Mobile Warfare Complete",
+    "name": "Close Air Support",
+    "row": 7,
+    "column": 2,
     "uniques": [
-     "[+25]% Production when constructing [Armored] units [in all cities]"
+     "[+20]% Strength <for [Air] units> <vs [Land] units>"
+    ],
+    "requires": [
+     "Lightning Advance"
     ]
+   },
+   {
+    "name": "Encirclement",
+    "row": 8,
+    "column": 2,
+    "uniques": [
+     "[+50]% to Flank Attack bonuses <for [Armored] units>",
+     "[+50]% to Flank Attack bonuses <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Close Air Support"
+    ]
+   },
+   {
+    "name": "Panzergrenadiers",
+    "row": 5,
+    "column": 4,
+    "uniques": [
+     "[+1] Movement <for [Infantry Support] units>",
+     "Only available <before adopting [Deep Penetration]>"
+    ],
+    "requires": [
+     "Combined Columns"
+    ]
+   },
+   {
+    "name": "Open Country Drill",
+    "row": 6,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Armored] units> <when fighting in [Open terrain] tiles>",
+     "[+15]% Strength <for [Infantry Support] units> <when fighting in [Open terrain] tiles>"
+    ],
+    "requires": [
+     "Panzergrenadiers"
+    ]
+   },
+   {
+    "name": "Recovery Teams",
+    "row": 7,
+    "column": 4,
+    "uniques": [
+     "[+10] HP when healing <for [Armored] units>",
+     "[+10] HP when healing <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Open Country Drill"
+    ]
+   },
+   {
+    "name": "Battle Groups",
+    "row": 8,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Infantry Support] units> <when adjacent to a [Armored] unit>"
+    ],
+    "requires": [
+     "Recovery Teams"
+    ]
+   },
+   {
+    "name": "Mobile Warfare Complete",
+    "uniques": []
    }
   ]
  },
@@ -56,13 +158,13 @@
   },
   "uniques": [
    "[+25]% Production when constructing [Gunpowder] units [in all cities]",
-   "Only available <before adopting [Mobile Warfare]> <before adopting [Superior Firepower]>"
+   "Only available <before adopting [Mobile Warfare]> <before adopting [Superior Firepower]> <before adopting [Grand Battleplan]>"
   ],
   "policies": [
    {
     "name": "Human Wave",
     "row": 1,
-    "column": 2,
+    "column": 3,
     "uniques": [
      "[+10]% Strength <for [Gunpowder] units> <when attacking>"
     ]
@@ -70,7 +172,7 @@
    {
     "name": "Deep Reserves",
     "row": 2,
-    "column": 2,
+    "column": 3,
     "uniques": [
      "[-25]% maintenance costs"
     ],
@@ -79,21 +181,120 @@
     ]
    },
    {
-    "name": "Dig In",
+    "name": "Truck Columns",
     "row": 3,
-    "column": 2,
+    "column": 3,
     "uniques": [
-     "[+15]% Strength <for [Gunpowder] units> <when defending>"
+     "[+25]% Production when constructing [Infantry Support] units [in all cities]"
     ],
     "requires": [
      "Deep Reserves"
     ]
    },
    {
-    "name": "Mass Assault Complete",
+    "name": "Dig In",
+    "row": 4,
+    "column": 3,
+    "uniques": [
+     "[+15]% Strength <for [Gunpowder] units> <when defending>"
+    ],
+    "requires": [
+     "Truck Columns"
+    ]
+   },
+   {
+    "name": "Deep Battle",
+    "row": 5,
+    "column": 2,
+    "uniques": [
+     "[+25]% to Flank Attack bonuses <for [All] units>",
+     "Only available <before adopting [People's War]>"
+    ],
+    "requires": [
+     "Dig In"
+    ]
+   },
+   {
+    "name": "Tank Production",
+    "row": 6,
+    "column": 2,
+    "uniques": [
+     "[+25]% Production when constructing [Armored] units [in all cities]"
+    ],
+    "requires": [
+     "Deep Battle"
+    ]
+   },
+   {
+    "name": "Mobile Groups",
+    "row": 7,
+    "column": 2,
+    "uniques": [
+     "[+1] Movement <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Tank Production"
+    ]
+   },
+   {
+    "name": "Exploitation",
+    "row": 8,
+    "column": 2,
+    "uniques": [
+     "Can move after attacking <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Mobile Groups"
+    ]
+   },
+   {
+    "name": "People's War",
+    "row": 5,
+    "column": 4,
+    "uniques": [
+     "[+20]% Strength <for [Gunpowder] units> <when fighting in [Rough terrain] tiles>",
+     "Only available <before adopting [Deep Battle]>"
+    ],
+    "requires": [
+     "Dig In"
+    ]
+   },
+   {
+    "name": "Home Ground",
+    "row": 6,
+    "column": 4,
     "uniques": [
      "[+10] HP when healing <for [Gunpowder] units>"
+    ],
+    "requires": [
+     "People's War"
     ]
+   },
+   {
+    "name": "Militia Spirit",
+    "row": 7,
+    "column": 4,
+    "uniques": [
+     "[+25]% Production when constructing [Gunpowder] units [in all cities]"
+    ],
+    "requires": [
+     "Home Ground"
+    ]
+   },
+   {
+    "name": "Not One Step Back",
+    "row": 8,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Gunpowder] units> <when defending>"
+    ],
+    "requires": [
+     "Militia Spirit"
+    ]
+   },
+   {
+    "name": "Mass Assault Complete",
+    "uniques": []
    }
   ]
  },
@@ -105,13 +306,13 @@
   },
   "uniques": [
    "[+10]% Strength <for [Siege] units>",
-   "Only available <before adopting [Mobile Warfare]> <before adopting [Mass Assault]>"
+   "Only available <before adopting [Mobile Warfare]> <before adopting [Mass Assault]> <before adopting [Grand Battleplan]>"
   ],
   "policies": [
    {
     "name": "Massed Batteries",
     "row": 1,
-    "column": 2,
+    "column": 3,
     "uniques": [
      "[+15]% Strength <for [Siege] units>"
     ]
@@ -119,30 +320,281 @@
    {
     "name": "Supply Columns",
     "row": 2,
-    "column": 2,
+    "column": 3,
     "uniques": [
-     "[+25]% Production when constructing [Siege] units [in all cities]"
+     "[+50]% [Ammunition] resource production"
     ],
     "requires": [
      "Massed Batteries"
     ]
    },
    {
-    "name": "Air Support",
+    "name": "Gun Tractors",
     "row": 3,
-    "column": 2,
+    "column": 3,
     "uniques": [
-     "[+15]% Strength <for [Air] units>"
+     "[+1] Movement <for [Siege] units>"
     ],
     "requires": [
      "Supply Columns"
     ]
    },
    {
-    "name": "Superior Firepower Complete",
+    "name": "Fire Support Teams",
+    "row": 4,
+    "column": 3,
     "uniques": [
-     "[+15]% Strength <for [Siege] units>"
+     "[+10]% Strength <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Gun Tractors"
     ]
+   },
+   {
+    "name": "Grand Barrage",
+    "row": 5,
+    "column": 2,
+    "uniques": [
+     "[+25]% Strength <for [Siege] units> <vs cities>",
+     "Only available <before adopting [Air-Land Battle]>"
+    ],
+    "requires": [
+     "Fire Support Teams"
+    ]
+   },
+   {
+    "name": "Forward Observers",
+    "row": 6,
+    "column": 2,
+    "uniques": [
+     "[+1] Sight <for [Siege] units>"
+    ],
+    "requires": [
+     "Grand Barrage"
+    ]
+   },
+   {
+    "name": "Ammunition Drive",
+    "row": 7,
+    "column": 2,
+    "uniques": [
+     "[+50]% [Ammunition] resource production"
+    ],
+    "requires": [
+     "Forward Observers"
+    ]
+   },
+   {
+    "name": "Creeping Barrage",
+    "row": 8,
+    "column": 2,
+    "uniques": [
+     "[+15]% Strength <for [Siege] units> <when attacking>"
+    ],
+    "requires": [
+     "Ammunition Drive"
+    ]
+   },
+   {
+    "name": "Air-Land Battle",
+    "row": 5,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Air] units>",
+     "Only available <before adopting [Grand Barrage]>"
+    ],
+    "requires": [
+     "Fire Support Teams"
+    ]
+   },
+   {
+    "name": "Aircraft Programme",
+    "row": 6,
+    "column": 4,
+    "uniques": [
+     "[+25]% Production when constructing [Air] units [in all cities]"
+    ],
+    "requires": [
+     "Air-Land Battle"
+    ]
+   },
+   {
+    "name": "Air Liaison",
+    "row": 7,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Infantry Support] units> <when attacking>",
+     "[+10]% Strength <for [Armored] units> <when attacking>"
+    ],
+    "requires": [
+     "Aircraft Programme"
+    ]
+   },
+   {
+    "name": "Air Superiority",
+    "row": 8,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Air] units>"
+    ],
+    "requires": [
+     "Air Liaison"
+    ]
+   },
+   {
+    "name": "Superior Firepower Complete",
+    "uniques": []
+   }
+  ]
+ },
+ {
+  "name": "Grand Battleplan",
+  "era": "Ancient era",
+  "priorities": {
+   "Domination": 5
+  },
+  "uniques": [
+   "[+10]% Strength <for [All] units> <when defending>",
+   "Only available <before adopting [Mobile Warfare]> <before adopting [Mass Assault]> <before adopting [Superior Firepower]>"
+  ],
+  "policies": [
+   {
+    "name": "Staff Planning",
+    "row": 1,
+    "column": 3,
+    "uniques": [
+     "[+10]% Strength <for [All] units> <vs [Wounded] units>"
+    ]
+   },
+   {
+    "name": "Engineers",
+    "row": 2,
+    "column": 3,
+    "uniques": [
+     "[+5] HP when healing <for [All] units>"
+    ],
+    "requires": [
+     "Staff Planning"
+    ]
+   },
+   {
+    "name": "Reserve Transport",
+    "row": 3,
+    "column": 3,
+    "uniques": [
+     "[+1] Movement <for [Infantry Support] units>"
+    ],
+    "requires": [
+     "Engineers"
+    ]
+   },
+   {
+    "name": "Field Intelligence",
+    "row": 4,
+    "column": 3,
+    "uniques": [
+     "[+1] Sight <for [All] units>"
+    ],
+    "requires": [
+     "Reserve Transport"
+    ]
+   },
+   {
+    "name": "Defence in Depth",
+    "row": 5,
+    "column": 2,
+    "uniques": [
+     "[+25]% Strength <for [Gunpowder] units> <when defending> <vs [Armored] units>",
+     "Only available <before adopting [Set-Piece Offensive]>"
+    ],
+    "requires": [
+     "Field Intelligence"
+    ]
+   },
+   {
+    "name": "Strongpoints",
+    "row": 6,
+    "column": 2,
+    "uniques": [
+     "[+20]% Strength <for [Machine Gun] units> <when defending>",
+     "[+15]% Strength <for [Gunpowder] units> <when defending>"
+    ],
+    "requires": [
+     "Defence in Depth"
+    ]
+   },
+   {
+    "name": "Field Hospitals",
+    "row": 7,
+    "column": 2,
+    "uniques": [
+     "[+10] HP when healing <for [Gunpowder] units>"
+    ],
+    "requires": [
+     "Strongpoints"
+    ]
+   },
+   {
+    "name": "Counterattack",
+    "row": 8,
+    "column": 2,
+    "uniques": [
+     "[+20]% Strength <for [Infantry Support] units> <when attacking>",
+     "[+10]% Strength <for [Armored] units> <when attacking>"
+    ],
+    "requires": [
+     "Field Hospitals"
+    ]
+   },
+   {
+    "name": "Set-Piece Offensive",
+    "row": 5,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [All] units> <vs cities> <when attacking>",
+     "Only available <before adopting [Defence in Depth]>"
+    ],
+    "requires": [
+     "Field Intelligence"
+    ]
+   },
+   {
+    "name": "Fire Plan",
+    "row": 6,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Siege] units> <when attacking>",
+     "[+10]% Strength <for [Gunpowder] units> <when attacking>"
+    ],
+    "requires": [
+     "Set-Piece Offensive"
+    ]
+   },
+   {
+    "name": "Assault Transport",
+    "row": 7,
+    "column": 4,
+    "uniques": [
+     "[+15]% Strength <for [Infantry Support] units> <when attacking>"
+    ],
+    "requires": [
+     "Fire Plan"
+    ]
+   },
+   {
+    "name": "Breakout",
+    "row": 8,
+    "column": 4,
+    "uniques": [
+     "[+25]% to Flank Attack bonuses <for [All] units>"
+    ],
+    "requires": [
+     "Assault Transport"
+    ]
+   },
+   {
+    "name": "Grand Battleplan Complete",
+    "uniques": []
    }
   ]
  }

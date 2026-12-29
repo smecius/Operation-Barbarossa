@@ -429,8 +429,8 @@ public class Make {
     de.getDiplomacyManager(su).declareWar(new com.unciv.logic.civilization.diplomacy.DeclareWarReason(com.unciv.logic.civilization.diplomacy.WarType.DirectWar,null));
 
     // ----- armies, spread along the front from the Baltic to the Black Sea -----
-    String[] ger={"Panzer","Panzer","Infantry","Infantry","Infantry","Infantry","Artillery","Anti-Tank Gun"};
-    String[] sov={"Great War Infantry","Great War Infantry","Great War Infantry","Infantry","Tank","Great War Infantry","Artillery","Anti-Tank Gun"};
+    String[] ger={"Panzer","Panzer","Motorized Infantry","Infantry","Infantry","Infantry","Artillery","Anti-Tank Gun"};
+    String[] sov={"Motorized Infantry","Great War Infantry","Great War Infantry","Infantry","Tank","Great War Infantry","Artillery","Anti-Tank Gun"};
     front(de,ger,SMALL?30:72,-0.5,-2.2); front(su,sov,SMALL?27:64,0.7,2.4);
     reserve(su,cities,kind,"Infantry",'B',SMALL?9:22); reserve(su,cities,kind,"Tank",'T',SMALL?3:6);
     if(SMALL){

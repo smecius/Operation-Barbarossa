@@ -16,7 +16,9 @@
   "Each city founded increases culture cost of policies [100]% less than normal",
   "Earn [10]% of the damage done to [All] units as [Culture]",
   "Earn [25]% of killed [All] unit's [Strength] as [Culture]",
-  "[+300]% Culture cost of adopting new Policies"
+  "[+50]% Culture cost of adopting new Policies",
+  "[+15]% Strength <for [Armored] units> <when adjacent to a [Infantry Support] unit>",
+  "[+100]% to Flank Attack bonuses <vs [Armored] units>"
  ],
  "civilopediaText": [
   {
