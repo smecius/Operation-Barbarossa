@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the scenario and map from tools/Make.java and jsons/, then runs a crash check.
-# Usage: tools/build.sh /path/to/Unciv.jar     (needs JDK 21 and unzip; Linux or macOS)
+# Needs Unciv 5.0.10+. Usage: tools/build.sh /path/to/Unciv.jar     (needs JDK 21 and unzip; Linux or macOS)
 set -euo pipefail
 JAR="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

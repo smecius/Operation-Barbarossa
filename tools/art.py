@@ -15,7 +15,7 @@ for a in glob.glob(os.path.join(src, '*.atlas')):
         elif ':' not in line:
             name = line; regions[name] = {'page': os.path.join(src, page)}
 UNITS = {'Medium Tank': 'Tank', 'Panther Tank': 'Panzer', 'Heavy Howitzer': 'Artillery', 'Assault Infantry': 'Infantry',
-         'Advanced Fighter': 'Fighter', 'Heavy Bomber': 'Bomber', 'Heavy Anti-Tank Gun': 'Anti-Tank Gun', 'Medical Truck': 'Worker', 'Field Marshal': 'Great General'}
+         'Advanced Fighter': 'Fighter', 'Heavy Bomber': 'Bomber', 'Heavy Anti-Tank Gun': 'Anti-Tank Gun', 'Motorized Infantry': 'Marine', 'Medical Truck': 'Worker', 'Field Marshal': 'Great General'}
 BUILDINGS = {'Barracks District': 'Barracks', 'Tank Works': 'Factory', 'Aircraft Works': 'Workshop', 'Arsenal': 'Arsenal', 'Shipyard': 'Seaport',
              'Airfield': 'Military Base', 'Oil Field': 'Forge', 'Town District': 'Market', 'Fortress District': 'Castle', 'Laboratory': 'Research Lab',
              'Ammunition Works': 'Armory', 'Rail Station': 'Stock Exchange', 'Bridge': 'Harbor', 'Small Town': 'Monument', 'War Factory': 'Factory', 'Research Institute': 'Public School'}

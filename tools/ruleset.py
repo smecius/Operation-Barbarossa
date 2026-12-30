@@ -40,8 +40,17 @@ data['Buildings.json'] += districts
 data['Buildings.json'].append({"name": "War Factory", "cost": 200, "maintenance": 0, "production": 3,
     "uniques": ["[+50]% [Production] [in this city]", "Can only be built <in cities with a [War Industry]>", KEEP]})
 
+# ---- infantry that supports tanks: lorries from the start, half-tracks after research
+SUPPORT = "Infantry Support"
+for u in data['Units.json']:
+    if u['name'] == 'Mechanized Infantry':
+        u.update(strength=80, movement=5, cost=500, uniques=[x for x in u['uniques'] if x != 'Unbuildable'] + [SUPPORT, "Costs [3] [Oil]"])
+data['Units.json'].append({"name": "Motorized Infantry", "unitType": "Gunpowder", "movement": 4, "strength": 65, "cost": 400,
+    "attackSound": "shot", "uniques": [SUPPORT, "Costs [2] [Oil]"]})
+
 # ---- units: every kind of unit can only come from its own kind of district
 FROM = {"Infantry": "Barracks District", "Great War Infantry": "Barracks District", "Machine Gun": "Barracks District",
+        "Motorized Infantry": "Barracks District", "Mechanized Infantry": "Barracks District",
         "Tank": "Tank Works", "Panzer": "Tank Works", "Fighter": "Aircraft Works", "Bomber": "Aircraft Works",
         "Artillery": "Arsenal", "Anti-Tank Gun": "Arsenal", "Anti-Aircraft Gun": "Arsenal",
         "Destroyer": "Shipyard", "Submarine": "Shipyard", "Battleship": "Shipyard", "Worker": "Town District"}
@@ -60,6 +69,11 @@ AMMO = ["Cannot attack <when below [1] [Ammunition]>", "Instantly consumes [1] [
 
 units = {u['name']: u for u in data['Units.json']}
 add(units['Artillery'], *AMMO)
+# artillery breaks units that have dug in with Fortify (needs Unciv 5.0.10). Heavy Howitzers copy this.
+add(units['Artillery'], "[+35]% Strength <vs [Fortified] units> <when attacking>")
+# machine guns reach two tiles but have to be set up first
+units['Machine Gun']['range'] = 2
+add(units['Machine Gun'], "Must set up to ranged attack")
 
 # ---- oil is stockpiled: fields add to the stock, machines take from it when built
 for r in data['TileResources.json']:
@@ -76,7 +90,7 @@ tree = []
 for column in data['Techs.json']:
     if column['columnNumber'] <= 13: tree.append(column)
     else: removed |= {t['name'] for t in column['techs']}
-NEW = [("Sloped Armour", 1), ("Heavy Howitzers", 3), ("Assault Weapons", 5), ("Aero Engines", 7), ("High Velocity Guns", 9)]
+NEW = [("Sloped Armour", 1), ("Heavy Howitzers", 3), ("Assault Weapons", 5), ("Aero Engines", 7), ("High Velocity Guns", 9), ("Half-Tracks", 11)]
 tree.append({"columnNumber": 14, "era": "Atomic era", "techCost": 1500, "buildingCost": 300, "wonderCost": 1000,
              "techs": [{"name": n, "row": r, "prerequisites": ["Combined Arms"]} for n, r in NEW]})
 # repeatable research. A timed unique is used (with a very long time) because it stacks and is kept in saves,
@@ -113,6 +127,8 @@ upgrade('Fighter', 'Advanced Fighter', 'Aero Engines')
 upgrade('Bomber', 'Heavy Bomber', 'Aero Engines')
 upgrade('Anti-Tank Gun', 'Heavy Anti-Tank Gun', 'High Velocity Guns')
 units['Great War Infantry']['upgradesTo'] = 'Infantry'
+units['Mechanized Infantry']['requiredTech'] = 'Half-Tracks'
+units['Motorized Infantry'].update(upgradesTo='Mechanized Infantry', obsoleteTech='Half-Tracks')
 
 # ---- medical truck: nearby units heal faster
 data['Units.json'].append({"name": "Medical Truck", "unitType": "Civilian", "movement": 4, "cost": 150,
@@ -134,33 +150,65 @@ for u in data['Units.json']:
 # ---- doctrines: culture comes only from fighting, and only one of the three paths can be taken
 for b in data['Buildings.json']:
     b.pop('culture', None)
-def doctrine(name, opener, steps, finisher):
-    others = [x for x in ("Mobile Warfare", "Mass Assault", "Superior Firepower") if x != name]
-    policies, prev = [], None
-    for i, (n, u) in enumerate(steps):
-        p = {"name": n, "row": i + 1, "column": 2, "uniques": u}
-        if prev: p["requires"] = [prev]
-        policies.append(p); prev = n
-    policies.append({"name": name + " Complete", "uniques": finisher})
+# each path: an opening bonus, four shared steps, then one of two branches of four steps.
+# Unciv needs a last "Complete" entry; with exclusive branches it can never be reached, so it gives nothing
+def doctrine(name, opener, shared, branches):
+    others = [x for x in ("Mobile Warfare", "Mass Assault", "Superior Firepower", "Grand Battleplan") if x != name]
+    policies = []
+    def chain(steps, row, column, first, lock=None):
+        prev = first
+        for i, (n, u) in enumerate(steps):
+            p = {"name": n, "row": row + i, "column": column, "uniques": list(u)}
+            if prev: p["requires"] = [prev]
+            if i == 0 and lock: p["uniques"].append("Only available <before adopting [%s]>" % lock)
+            policies.append(p); prev = n
+        return prev
+    end = chain(shared, 1, 3, None)
+    (a, b) = branches
+    chain(a, 5, 2, end, b[0][0]); chain(b, 5, 4, end, a[0][0])
+    policies.append({"name": name + " Complete", "uniques": []})
     return {"name": name, "era": "Ancient era", "priorities": {"Domination": 5},
-            "uniques": opener + ["Only available <before adopting [%s]> <before adopting [%s]>" % tuple(others)], "policies": policies}
-ARM, FOOT, GUN = "<for [Armored] units>", "<for [Gunpowder] units>", "<for [Siege] units>"
+            "uniques": opener + ["Only available <before adopting [%s]> <before adopting [%s]> <before adopting [%s]>" % tuple(others)],
+            "policies": policies}
+def F(u): return "<for [%s] units>" % u
+ARM, INF, SUP, GUN, AIR, ALL = F("Armored"), F("Gunpowder"), F("Infantry Support"), F("Siege"), F("Air"), F("All")
+ATT, DEF, OPEN, ROUGH = "<when attacking>", "<when defending>", "<when fighting in [Open terrain] tiles>", "<when fighting in [Rough terrain] tiles>"
+def S(n, *c): return " ".join(("[+%d]%% Strength" % n,) + c)
+def heal(n, who): return "[+%d] HP when healing %s" % (n, who)
+def move(who): return "[+1] Movement " + who
+def sight(who): return "[+1] Sight " + who
+def build(n, who): return "[+%d]%% Production when constructing [%s] units [in all cities]" % (n, who)
+def flank(n, who): return "[+%d]%% to Flank Attack bonuses %s" % (n, who)
+AMMO_UP = "[+50]% [Ammunition] resource production"
 data['Policies.json'] = [
-    doctrine("Mobile Warfare", ["[+10]% Strength " + ARM + " <when attacking>"], [
-        ("Spearheads", ["[+1] Movement " + ARM]),
-        ("Deep Penetration", ["[+15]% Strength " + ARM + " <when attacking>"]),
-        ("Field Workshops", ["[+10] HP when healing " + ARM])],
-        ["[+25]% Production when constructing [Armored] units [in all cities]"]),
-    doctrine("Mass Assault", ["[+25]% Production when constructing [Gunpowder] units [in all cities]"], [
-        ("Human Wave", ["[+10]% Strength " + FOOT + " <when attacking>"]),
-        ("Deep Reserves", ["[-25]% maintenance costs"]),
-        ("Dig In", ["[+15]% Strength " + FOOT + " <when defending>"])],
-        ["[+10] HP when healing " + FOOT]),
-    doctrine("Superior Firepower", ["[+10]% Strength " + GUN], [
-        ("Massed Batteries", ["[+15]% Strength " + GUN]),
-        ("Supply Columns", ["[+25]% Production when constructing [Siege] units [in all cities]"]),
-        ("Air Support", ["[+15]% Strength <for [Air] units>"])],
-        ["[+15]% Strength " + GUN]),
+    doctrine("Mobile Warfare", [S(10, ARM, ATT)],
+        [("Spearheads", [move(ARM)]), ("Field Workshops", [heal(10, ARM)]),
+         ("Motor Pool", [build(25, "Infantry Support")]), ("Combined Columns", [S(10, SUP, ATT)])],
+        ([("Deep Penetration", [S(15, ARM, ATT)]), ("Lightning Advance", [move(ARM)]),
+          ("Close Air Support", [S(20, AIR, "<vs [Land] units>")]), ("Encirclement", [flank(50, ARM), flank(50, SUP)])],
+         [("Panzergrenadiers", [move(SUP)]), ("Open Country Drill", [S(15, ARM, OPEN), S(15, SUP, OPEN)]),
+          ("Recovery Teams", [heal(10, ARM), heal(10, SUP)]), ("Battle Groups", [S(15, SUP, "<when adjacent to a [Armored] unit>")])])),
+    doctrine("Mass Assault", [build(25, "Gunpowder")],
+        [("Human Wave", [S(10, INF, ATT)]), ("Deep Reserves", ["[-25]% maintenance costs"]),
+         ("Truck Columns", [build(25, "Infantry Support")]), ("Dig In", [S(15, INF, DEF)])],
+        ([("Deep Battle", [flank(25, ALL)]), ("Tank Production", [build(25, "Armored")]),
+          ("Mobile Groups", [move(SUP)]), ("Exploitation", ["Can move after attacking " + SUP])],
+         [("People's War", [S(20, INF, ROUGH)]), ("Home Ground", [heal(10, INF)]),
+          ("Militia Spirit", [build(25, "Gunpowder")]), ("Not One Step Back", [S(15, INF, DEF)])])),
+    doctrine("Superior Firepower", [S(10, GUN)],
+        [("Massed Batteries", [S(15, GUN)]), ("Supply Columns", [AMMO_UP]),
+         ("Gun Tractors", [move(GUN)]), ("Fire Support Teams", [S(10, SUP)])],
+        ([("Grand Barrage", [S(25, GUN, "<vs cities>")]), ("Forward Observers", [sight(GUN)]),
+          ("Ammunition Drive", [AMMO_UP]), ("Creeping Barrage", [S(15, GUN, ATT)])],
+         [("Air-Land Battle", [S(15, AIR)]), ("Aircraft Programme", [build(25, "Air")]),
+          ("Air Liaison", [S(15, SUP, ATT), S(10, ARM, ATT)]), ("Air Superiority", [S(15, AIR)])])),
+    doctrine("Grand Battleplan", [S(10, ALL, DEF)],
+        [("Staff Planning", [S(10, ALL, "<vs [Wounded] units>")]), ("Engineers", [heal(5, ALL)]),
+         ("Reserve Transport", [move(SUP)]), ("Field Intelligence", [sight(ALL)])],
+        ([("Defence in Depth", [S(25, INF, DEF, "<vs [Armored] units>")]), ("Strongpoints", [S(20, F("Machine Gun"), DEF), S(15, INF, DEF)]),
+          ("Field Hospitals", [heal(10, INF)]), ("Counterattack", [S(20, SUP, ATT), S(10, ARM, ATT)])],
+         [("Set-Piece Offensive", [S(15, ALL, "<vs cities>", ATT)]), ("Fire Plan", [S(15, GUN, ATT), S(10, INF, ATT)]),
+          ("Assault Transport", [S(15, SUP, ATT)]), ("Breakout", [flank(25, ALL)])])),
 ]
 
 # ---- promotions: every one gives +10% strength; each specialization has three levels, the third the best
@@ -231,7 +279,10 @@ add(g, "[-100]% growth [in all cities]", "[+1000 Happiness]", "[-100]% Golden Ag
     "Each city founded increases Science cost of Technologies [100]% less than normal",
     "Each city founded increases culture cost of policies [100]% less than normal",
     "Earn [10]% of the damage done to [All] units as [Culture]",
-    "Earn [25]% of killed [All] unit's [Strength] as [Culture]", "[+300]% Culture cost of adopting new Policies")
+    "Earn [25]% of killed [All] unit's [Strength] as [Culture]", "[+50]% Culture cost of adopting new Policies",
+    "[+15]% Strength <for [Armored] units> <when adjacent to a [Infantry Support] unit>",
+    # tanks are weak to being surrounded: every flanking unit counts double against them
+    "[+100]% to Flank Attack bonuses <vs [Armored] units>")
 
 m = data['ModOptions.json']
 m['isBaseRuleset'] = True

@@ -43,11 +43,15 @@ Land units cannot embark, so hold the bridges.
 - **Rivers:** the major ones are water and can only be crossed at bridges. Smaller ones run between tiles: you can cross them, but it slows you and weakens attacks across them.
 - **Railways** run only on the main lines; other links are roads.
 - **Ammunition** is stockpiled. Artillery uses 1 per fight (also when it is attacked) and cannot attack with none left.
+- **Machine guns** fire 2 tiles but must be set up first; moving packs them up.
+- **Artillery** has +35% when attacking fortified units.
+- **Flanking** counts double against tanks: +20% for each extra unit next to them.
 - **Medical Truck:** units next to it heal 15 more HP.
 - **Research** (from Laboratories) unlocks upgrades with about +15 strength: Medium and Panther tanks (+1 movement), Heavy Howitzer (+1 range), Assault Infantry, better aircraft, Heavy Anti-Tank Gun.
-- **Doctrines** are bought with culture, which comes only from combat. Choose one of Mobile Warfare, Mass Assault or Superior Firepower.
+- **Doctrines** are bought with culture, which comes only from combat. Choose one of Mobile Warfare, Mass Assault, Superior Firepower or Grand Battleplan: four shared steps, then one of two branches of four steps.
+- **Motorized and mechanized infantry** support tanks: a tank has +15% when one of them is next to the unit it attacks, or next to the tank when it is attacked. Motorized is available from the start (2 oil); Half-Tracks research unlocks mechanized (3 oil).
 - **Field Marshals:** three per side from the start. +10% strength within 7 tiles. They do not add to a Great General's +15%; the larger bonus counts.
-- **Veteran Cadres:** after all five upgrades, research it again and again for +3% strength each time.
+- **Veteran Cadres:** after all six upgrades, research it again and again for +3% strength each time.
 - **Promotions:** every promotion gives +10% strength plus a specialization bonus. Each specialization has three levels, and the third is the best. Many units start with some already.
 
 | Units | Specializations |
@@ -69,7 +73,7 @@ Land units cannot embark, so hold the bridges.
 
 ## Install
 
-Needs Unciv 5.0.9 or newer.
+Needs Unciv 5.0.10 or newer.
 
 - **From GitHub:** in Unciv, open Mods, choose "Download mod from URL" and paste this repository's address. Keep the repository name `Operation-Barbarossa`.
 - **By hand:** copy this folder into Unciv's `mods` folder and name it exactly `Operation Barbarossa` (Android: `Android/data/com.unciv.app/files/mods`).
@@ -78,7 +82,7 @@ Then start a new game, set **Map Type** to **Scenario** and pick **Operation Bar
 
 ## Status
 
-- Loads and runs without crashing in an automated test without a screen (Unciv 5.0.9). Not yet checked in the game's interface.
+- Loads and runs without crashing in an automated test without a screen (Unciv 5.0.10). Not yet checked in the game's interface.
 - Balance has not been tuned. The Soviets build many units, and computer turns get longer as they do.
 - The computer player keeps captured enemy districts as puppets, so they do not build units for it.
 - New units, districts and doctrines reuse Unciv's own pictures; doctrines may show none.

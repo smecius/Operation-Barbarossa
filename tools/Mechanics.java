@@ -74,7 +74,7 @@ public class Mechanics {
     var bonus=GreatGeneralImplementation.INSTANCE.getGreatGeneralBonus(new MapUnitCombatant(inf),new MapUnitCombatant(enemy),CombatAction.Attack);
     System.out.println("aura at distance "+inf.getTile().aerialDistanceTo(fm.getTile())+": "+bonus.getFirst()+" "+bonus.getSecond()+"%");
     System.out.println("Veteran Cadres available before the 5 techs="+de.getTech().canBeResearched("Veteran Cadres"));
-    for(String t:new String[]{"Assault Weapons","Aero Engines","High Velocity Guns"}) de.getTech().addTechnology(t,false);
+    for(String t:new String[]{"Assault Weapons","Aero Engines","High Velocity Guns","Half-Tracks"}) de.getTech().addTechnology(t,false);
     for(int i=0;i<3;i++){ de.getTech().addTechnology("Veteran Cadres",false); System.out.println("level "+(i+1)+": "+strength(de,inf,enemy)+" again="+de.getTech().canBeResearched("Veteran Cadres")); }
     String saved=UncivFiles.Companion.gameInfoToString(gi,true,false);
     GameInfo again=UncivFiles.Companion.gameInfoFromString(saved); Civilization de2=again.getCivilization("Germany");

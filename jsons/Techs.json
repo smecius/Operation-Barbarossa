@@ -884,6 +884,14 @@
      "Combined Arms"
     ],
     "uniques": []
+   },
+   {
+    "name": "Half-Tracks",
+    "row": 11,
+    "prerequisites": [
+     "Combined Arms"
+    ],
+    "uniques": []
    }
   ]
  },
@@ -902,7 +910,8 @@
      "Heavy Howitzers",
      "Assault Weapons",
      "Aero Engines",
-     "High Velocity Guns"
+     "High Velocity Guns",
+     "Half-Tracks"
     ],
     "uniques": [
      "Can be continually researched",
